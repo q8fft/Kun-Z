@@ -23,6 +23,10 @@ By **[AthbiStudio](https://athbistudio.pages.dev/)** · Official website: **<htt
 Kun-Z is an independent fan project. Its makers are not connected with the owners of the original game, and those
 owners have not approved or endorsed it.
 
+| Wide view, sand pitch | Wide view, ice pitch |
+|---|---|
+| ![A match on the sand pitch in the wide view](screenshots/widescreen-sand.png) | ![A match on the ice pitch in the wide view](screenshots/widescreen-ice.png) |
+
 ## Download and play
 
 A ready-to-run Windows x64 package, **Kun-Z 0.9.0 Beta**, is in **[Releases](https://github.com/q8fft/Kun-Z/releases)**
