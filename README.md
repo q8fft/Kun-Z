@@ -1,3 +1,9 @@
+
+
+
+
+
+
 # Kun-Z
 
 **A data-driven engine and no-code creative studio for *Nekketsu Koukou Dodgeball-bu: Soccer Hen* (Famicom, 1990), running
@@ -26,6 +32,8 @@ owners have not approved or endorsed it.
 | Gameplay | Kun-Z Studio |
 |---|---|
 | ![A match in Kun-Z: a content team on a stormy stadium, with a custom special shot](screenshots/gameplay.png) | ![The shot laboratory in Kun-Z Studio](screenshots/studio.png) |
+
+[![YouTube](https://img.shields.io/badge/YouTube-Watch_Video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=d8bxDF1evLU)
 
 ## Download and play
 
