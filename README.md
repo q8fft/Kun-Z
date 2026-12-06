@@ -23,9 +23,9 @@ By **[AthbiStudio](https://athbistudio.pages.dev/)** · Official website: **<htt
 Kun-Z is an independent fan project. Its makers are not connected with the owners of the original game, and those
 owners have not approved or endorsed it.
 
-| Wide view, sand pitch | Wide view, ice pitch |
+| Gameplay | Kun-Z Studio |
 |---|---|
-| ![A match on the sand pitch in the wide view](screenshots/widescreen-sand.png) | ![A match on the ice pitch in the wide view](screenshots/widescreen-ice.png) |
+| ![A match in Kun-Z: a content team on a stormy stadium, with a custom special shot](screenshots/gameplay.png) | ![The shot laboratory in Kun-Z Studio](screenshots/studio.png) |
 
 ## Download and play
 
