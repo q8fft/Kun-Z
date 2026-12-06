@@ -1,6 +1,8 @@
 Kun-Z
 =====
 
+AthbiStudio  https://athbistudio.pages.dev/
+
 [العربية]
 
 ١. استخرج المجلد كله من الملف المضغوط، إلى سطح المكتب مثلًا.
@@ -32,4 +34,5 @@ The program is free of charge and may not be sold. It needs Windows 10 or later,
 
 
 Kun-Z is an independent fan project. It is not made, approved or supported by the owners of the original game.
+Kun-Z: Copyright © 2026 AthbiStudio, under the PolyForm Noncommercial License 1.0.0 (licenses\kun-z.txt).
 The programs it is made with, and their licences, are in the folder licenses.

@@ -60,6 +60,7 @@ def assemble():
     here = os.path.join(ROOT, "tools", "release", "package")
     copy(os.path.join(here, "README.txt"), "README.txt")
     for f in os.listdir(os.path.join(here, "licenses")): copy(os.path.join(here, "licenses", f), "licenses", f)
+    copy(os.path.join(ROOT, "LICENSE"), "licenses", "kun-z.txt")
     cores = os.path.join(NES, "external", "shared-cores")
     for source, name in ((os.path.join(NES, "LICENSE"), "nesrecomp.txt"), (os.path.join(NES, "PERMISSIONS.md"), "nesrecomp-permissions.md"), (os.path.join(runner, "cyc", "LICENSE.TriCNES"), "tricnes.txt"),
                          (os.path.join(runner, "cyc", "vendor", "emu2413", "LICENSE"), "emu2413.txt"), (os.path.join(cores, "recomp-persistence-core", "third_party", "zlib", "LICENSE"), "zlib.txt"),

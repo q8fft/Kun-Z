@@ -1,5 +1,7 @@
 What this program is made with
 
+  Kun-Z, by AthbiStudio                 kun-z.txt (PolyForm Noncommercial 1.0.0)
+      https://athbistudio.pages.dev/    Copyright (c) 2026 AthbiStudio. Not for sale; all other rights reserved.
   NESRecomp, by Matthew Stanley          nesrecomp.txt (PolyForm Noncommercial 1.0.0), nesrecomp-permissions.md
       https://github.com/mstan/nesrecomp
       The program is free of charge under these terms: it may not be sold, and nobody may ask for payment to get or use it.
