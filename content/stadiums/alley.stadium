@@ -1,0 +1,9 @@
+# alley.stadium - street football: small goals, boards all around (not in the game).
+#
+# Play it with --stadium alley. The boards give most of the ball's speed back and the goals
+# are two thirds as wide as on a real pitch: bring a shot that bends.
+key     = alley
+title   = The alley: small goals, no way out
+base    = 2
+walls   = 95 56 56
+goal    = 66 80

@@ -1,0 +1,11 @@
+# A loose ball comes when he calls.
+key   = whistle
+title = Come Here, Ball
+cost  = 3
+wait  = 120
+cpu   = 50
+when  = ball 140
+[phase]
+ticks = 30
+pose  = 5
+pull  = 7

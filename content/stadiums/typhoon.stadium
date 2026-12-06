@@ -1,0 +1,9 @@
+# Typhoon: a dirt ground under the season's worst weather.
+key       = typhoon
+title     = Typhoon
+base      = 1
+wind      = 0040 0020
+tornado   = 25                  # about one every 25 seconds of play
+lightning = 12
+rain      = 5
+palette   = 1B 30 0F 0B 30 0F 10

@@ -1,0 +1,6 @@
+# Skimmer: every pass along the ground, and fast.
+key     = skimmer
+title   = Skimmer pass
+[pass]
+way     = ground
+roll    = 200

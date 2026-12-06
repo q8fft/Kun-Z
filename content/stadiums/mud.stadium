@@ -1,0 +1,24 @@
+# mud.stadium - a waterlogged dirt pitch (not in the game).
+#
+# Play it with --stadium mud (practice/VS matches). The goals are the
+# dirt ground's (base 1); everything below is this file's. Values are hex.
+key           = mud
+title         = Mud: the ball dies in the puddles, ruts trip the runner
+base          = 1
+pitch         = mud-pitch.png   # drawn by tools/art/mud_pitch.py; the puddles are the ruts below
+music         = kickoff_storm   # content/music; without it the match music is the game's
+
+player_decay  = 05      # a sliding player stops sooner (game: 02-06)
+ball_decay    = 04      # shot speed lost per tick (game: 01-04)
+impact_friction = 0200  # velocity lost when the ball lands (game: 0100-0400)
+roll_friction = 0050    # velocity lost per tick rolling (game: 0008-0040)
+bounce        = 0A00    # bounce damping (game: 0200-0800)
+
+# Ruts: a player or the ball touching one trips, as on the game's stones.
+# "x y" in pitch coordinates (hex), "wide" for a 16-pixel rut.
+stone = 0180 00A0
+stone = 01C0 0100 wide
+stone = 0200 00C0
+stone = 0240 0110
+stone = 0280 00D8 wide
+stone = 02C0 00A8

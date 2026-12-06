@@ -1,0 +1,11 @@
+# Half time of the first match.
+key    = mudtalk
+title  = Half time
+detail = 2
+
+[moment]
+picture = night.png at 0 0
+player  = ippon 1 at 90 174 right
+player  = ippon 4 at 160 174
+time    = 0.5
+say     = القائد: الوحل يبطئ الكرة. ارفعوها!

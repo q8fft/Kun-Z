@@ -1,0 +1,5 @@
+# Nemesis: always straight at the keeper.
+key     = nemesis
+title   = Nemesis shot
+[shot]
+aim     = keeper

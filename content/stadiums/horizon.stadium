@@ -1,0 +1,7 @@
+# Horizon: twice as long as the game's pitch. Both goals and the centre circle are as they were;
+# the grass between them goes on and on.
+key     = horizon
+title   = Horizon
+base    = 3
+length  = 200
+palette = 28 30 0F 18 30 0F 17

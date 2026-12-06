@@ -1,0 +1,16 @@
+# Your copy of the game and everything made from it stay on your computer
+*.nes
+*.fds
+original/*
+!original/README.md
+!original/rom.toml
+/Kunio-kun*/
+assets/extracted/
+# What the studio and the content tools write for you alone
+mods/local-*/
+# Build outputs
+/build/
+/bin/
+/package/
+__pycache__/
+*.pyc

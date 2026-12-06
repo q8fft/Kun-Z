@@ -1,0 +1,9 @@
+# Golden goal - a short match where a draw goes to extra time and the first
+# goal there wins. Not in the original game (a draw there ends the match).
+# Format: content/rules/README.md. Play it with: --content content --rules golden
+key         = golden
+title       = Golden goal
+period      = 1:00          # minutes:seconds (the game: 2:30 in practice/VS)
+draw        = extra_time    # the game: a draw ends the match
+extra       = 0:40
+golden_goal = yes

@@ -1,0 +1,17 @@
+# Up he goes, ball and all, and from up there he shoots.
+key   = cannon
+title = Flying Cannon
+cost  = 6
+wait  = 120
+cpu   = 25
+when  = carry
+[phase]
+ticks = 7
+pose  = 10
+rise  = 6
+[phase]
+ticks = 4
+pose  = 12
+kick  = shot
+shot  = raijin
+land  = yes

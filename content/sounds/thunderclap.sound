@@ -1,0 +1,23 @@
+# Thunderclap - the launch of the Raijin shot (content/shots/raijin.shot).
+# Format: content/sounds/README.md. "frames pitch volume"
+key      = thunderclap
+title    = Thunderclap
+priority = 50
+
+[pulse2]
+duty = 12
+2 c6 15
+2 g5 15
+2 c5 14
+3 g4 13
+3 c4 11
+4 g3 9
+
+[noise]
+3 s2 15
+4 5 15
+6 8 14
+8 B 12
+12 D 10
+16 E 7
+20 F 4

@@ -1,0 +1,15 @@
+# Reference ROM identity. The ROM itself is never committed.
+title          = "Nekketsu Koukou Dodgeball-bu - Soccer Hen (Japan)"
+developer      = "Technos Japan"
+release        = "1990-05-18"
+cartridge_id   = "TJC-N3"
+file_size      = 262160
+header_hex     = "4e45531a081040000000000000000000"   # iNES 1.0, 8x16K PRG, 16x8K CHR, mapper 4, no battery
+mapper         = 4          # MMC3 (MMC3B), mirroring controlled by $A000
+prg_rom_kib    = 128
+chr_rom_kib    = 128
+headerless_crc32 = "64FD3BA6"
+headerless_sha1  = "ED8A0B142B42BB7571D97CA934AB58E7C3295716"
+headerless_md5   = "D3CFA3FFD3414A94B6CE768E27D729EE"
+file_sha1        = "A8D78B7FCFDCE87BBCBF8D34824F42AA7A98B182"
+vectors = { nmi = 0xFF7C, reset = 0xFFA1, irq = 0xE31B }

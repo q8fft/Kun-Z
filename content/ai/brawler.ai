@@ -1,0 +1,16 @@
+# Not in the original game. Format: content/ai/README.md.
+key   = brawler
+title = Brawler (slides into whoever has the ball)
+base  = 0C
+
+# Pressing the carrier: long sliding tackle (0) or close tackle (1).
+[type 18]
+chance = 100 0
+
+# An opponent's lofted pass is in the air: go for the landing point (0) or not.
+[type 1B]
+chance = 90 10
+
+# Midfield: pass (0) or dribble (1).
+[type 0F]
+chance = 60 40

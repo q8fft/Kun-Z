@@ -1,0 +1,7 @@
+# Light, bouncy and blown about.
+key     = beach
+title   = Beach ball
+weight  = 45
+bounce  = 220
+roll    = 60
+drawing = beach.png

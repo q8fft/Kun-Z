@@ -1,0 +1,8 @@
+# Rainbow: a pass that takes its time over everyone's head.
+key     = rainbow
+title   = Rainbow pass
+[pass]
+way     = air
+loft    = 44
+gravity = 80
+lead    = 170

@@ -1,0 +1,35 @@
+# He spins so fast that only the wind is seen, and takes everyone in his way off their feet.
+key     = whirl
+title   = Human Whirlwind
+cost    = 4
+wait    = 90
+cpu     = 40
+when    = near 32
+drawing = whirl.png          # tools/art/whirl_poses.py
+[phase]                      # winding up
+ticks = 4
+pose  = 5
+[phase]
+ticks  = 6
+pose   = 5
+speed  = 40
+steer  = yes
+strike = 24
+move   = bowling
+[phase]
+ticks  = 6
+pose   = 5
+speed  = 48
+steer  = yes
+strike = 24
+move   = bowling
+[phase]
+ticks  = 6
+pose   = 5
+speed  = 48
+steer  = yes
+strike = 24
+move   = bowling
+[phase]                      # dizzy
+ticks = 8
+pose  = 5

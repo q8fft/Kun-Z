@@ -1,0 +1,22 @@
+# A jump, and a landing nobody near him stays standing after.
+key   = quake
+title = Earthquake Stomp
+cost  = 5
+wait  = 120
+cpu   = 40
+when  = near 40
+[phase]                # he crouches
+ticks = 3
+pose  = 5
+[phase]                # up, and down again
+ticks = 2
+pose  = 10
+speed = 16
+rise  = 7
+land  = yes
+steer = yes
+[phase]                # the ground shakes
+ticks  = 10
+pose   = 5
+strike = 56
+move   = bulldozer

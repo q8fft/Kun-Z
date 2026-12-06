@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Kun-Z — مختبر التسديدات</title>
+<link rel="stylesheet" href="style.css">
+<aside id="start">
+  <h2>ابدأ من تسديدة</h2>
+  <div id="own"></div>
+  <div id="originals"></div>
+</aside>
+<main>
+  <header>
+    <input id="name" maxlength="40" aria-label="اسم التسديدة" placeholder="اسم التسديدة">
+    <button id="save" class="go">احفظ</button>
+    <button id="undo" title="Ctrl+Z">تراجع</button>
+    <button id="remove" hidden>احذف</button>
+    <span id="said" role="status"></span>
+  </header>
+  <div id="screen">
+    <canvas id="game" width="426" height="240"></canvas>
+    <div id="loading"><b>نجهّز الملعب…</b><i><u></u></i></div>
+    <div id="goal">هدف!</div>
+  </div>
+  <div id="play">
+    <button id="again" class="go" title="مسافة">أعد التسديدة</button>
+    <label><input type="checkbox" id="slow"> حركة بطيئة</label>
+    <label><input type="checkbox" id="smooth" checked> حركة سلسة</label>
+    <label><input type="checkbox" id="loop" checked> كرّر وحدك</label>
+  </div>
+  <div id="try">
+    <select id="taker" aria-label="من يسددها"></select>
+    <select id="when" aria-label="متى تخرج"><option value="any">في كل تسديدة له</option><option value="">عند خطوته في الركض، كالأصل</option></select>
+    <select id="rival" aria-label="الخصم"></select>
+    <button id="match" class="go">العب بها</button>
+  </div>
+  <section id="flight" dir="ltr"></section>
+</main>
+<aside id="tune">
+  <h2>الكرة</h2>
+  <div id="ball"></div>
+  <h2 id="which"></h2>
+  <div id="move"></div>
+  <h2>من تصيبه</h2>
+  <div id="hit"></div>
+</aside>
+<script src="en.js"></script>
+<script src="common.js"></script>
+<script src="shot.js"></script>
+<script src="app.js"></script>
+</html>

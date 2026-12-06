@@ -1,0 +1,85 @@
+# Fukumoto Gakuen - the first team added to Kun-Z. Not in the original game.
+# Format: content/teams/README.md. Values are hex.
+key         = fukumoto
+title       = Fukumoto Gakuen (福本学園)
+# Original team whose data fills every attribute not given here (AI level,
+# tactics, player stats, special shots, sprite graphics, panels): 03.
+base        = 03
+# Name in the game's own kanji glyphs ($937E): 福 0A, 本 06, 学 07, 園 08.
+name        = 0A 06 07 08
+# Score screen at a goal: 3 glyph blocks, 00 = blank (the game writes 熱 00 血).
+short_name  = 0A 00 06
+# Sprite sub-palettes (NES colours): 0F 30 26 = outline, white, skin
+# (as every original team); 0F 27 26 = outline, orange shirt, skin.
+kit         = 0F 30 26 0F 27 26
+# When the team meets itself, side 2 wears purple.
+clash_kit   = 0F 30 26 0F 13 26
+# Name on the lineup screen, in kana (at most 8; the game's kana font has
+# no kanji there). Players' names: `kana` in each [player N], at most 5.
+kana_name   = ふくもとがくえん
+# Player heads in a match, drawn over the base team's (tools/art/fukumoto_heads.py
+# made this sheet; README.md "Player art"). The game itself is not changed.
+heads       = fukumoto-heads.png
+# Their faces in the status bar (tools/art/fukumoto_faces.py).
+portraits   = fukumoto-faces.png
+# The kit colour (shorts) in red stripes two pixels wide, over either kit.
+kit_pattern = stripes 16 2
+
+# Tactics (own; without these lines the team plays its base team's).
+# pressing: CPU players sent to press the ball in their zone (the game: 1-3).
+# tactic: the game's tactic class 0-2 (zone thresholds and formation offsets).
+pressing    = 03
+tactic      = 02
+
+# Players: [player N] = lineup member N-1 (row N of the roster). Each value
+# is the player's own; a missing one is inherited from the base team.
+# stamina: start value of $0184 (the game: 16-3C). speed: signed bonus
+# (the game: -02..10). shot: special shot id 80-95. shot_step: running step
+# that gives a human player the special shot (the game: 00 03 07 09); a shot
+# is an original id 80-95 or the key of a content/shots/*.shot file.
+# ai: the original class (00-15) whose decision tables the player uses, or
+# the key of a content/ai/*.ai profile (the player's own decisions).
+[player 1]
+kana      = いかずち
+stamina   = 30
+speed     = 04
+shot      = raijin          # content/shots/raijin.shot (a new shot, not in the game)
+shot_step = 03
+ai        = 0E
+
+[player 2]
+kana      = ばんどう
+ai        = striker         # content/ai/striker.ai (not in the game)
+stamina   = 28
+speed     = 06
+shot      = 8A
+shot_step = 07
+
+[player 3]
+kana      = てつお
+stamina   = 3C
+speed     = 02
+shot      = 90
+shot_step = 09
+ai        = 0A
+
+[player 4]
+kana      = ぽんた
+ai        = striker
+stamina   = 2C
+speed     = 08
+shot      = 8E
+
+[player 5]
+kana      = しんじ
+stamina   = 24
+speed     = 10
+shot      = 93
+shot_step = 03
+ai        = 01
+
+[player 6]
+kana      = まもる
+ai        = anchor          # content/ai/anchor.ai (not in the game)
+stamina   = 34
+speed     = -01

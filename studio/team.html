@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Kun-Z — صانع الفرق</title>
+<link rel="stylesheet" href="style.css">
+<aside id="start">
+  <h2>فرقي</h2>
+  <div id="own"></div>
+  <button id="scratch" class="go">+ فريق من الصفر</button>
+  <h2>ابدأ من فريق أصلي</h2>
+  <div id="originals"></div>
+</aside>
+<main>
+  <header>
+    <input id="name" maxlength="30" aria-label="اسم الفريق" placeholder="اسم الفريق">
+    <button id="save" class="go">احفظ</button>
+    <button id="undo" title="Ctrl+Z">تراجع</button>
+    <button id="remove" hidden>احذف</button>
+    <span id="said" role="status"></span>
+  </header>
+  <section id="squad"></section>
+  <section id="studio">
+    <div id="tools"></div>
+    <canvas id="paper" width="64" height="64"></canvas>
+    <div id="poses" dir="ltr"></div>
+  </section>
+  <div id="try">
+    <select id="rival" aria-label="الخصم"></select>
+    <button id="match" class="go">جرّب الفريق في مباراة</button>
+  </div>
+</main>
+<aside id="tune">
+  <h2>ألوان الفريق</h2>
+  <div id="kit"></div>
+  <h2>اللاعب</h2>
+  <div id="player"></div>
+</aside>
+<dialog id="heads"><button id="shut" title="أغلق">✕</button><h2>اختر رأسًا</h2><div></div></dialog>
+<script src="en.js"></script>
+<script src="common.js"></script>
+<script src="art.js"></script>
+<script src="maker.js"></script>
+<script src="team.js"></script>
+</html>

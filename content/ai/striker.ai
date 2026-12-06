@@ -1,0 +1,34 @@
+# Striker - an attacking forward. Not in the original game.
+# Format: content/ai/README.md.
+key   = striker
+title = Striker (shoots and plays one-twos)
+# Every decision type not listed below uses the tables of class 0C
+# (Fukumoto's base team 03 + 9), as the game would.
+base  = 0C
+
+# Carrier at the edge of the box (zone 3): shoot, pass, push on, go wide.
+# The game's classes only ever shoot or go wide here; a striker also passes.
+[type 04]
+chance = 60 25 5 10
+
+# Carrier in the attacking half, free (zone 2): shoot, carry on, go wide.
+[type 07]
+chance = 50 40 10
+
+# The same question under pressure. The game uses one table for 07 and 08;
+# here pressure makes the striker carry on more and shoot less.
+[type 08]
+chance = 30 50 20
+
+# Receiving a pass in front of goal: control it, or one of three first-time shots.
+# The game's classes never just control the ball here.
+[type 16]
+chance = 10 40 30 20
+
+# Carrier in midfield (zone 1): pass (0) or dribble (1).
+[type 0F]
+chance = 30 70
+
+# Pressing the carrier: long sliding tackle (0) or close tackle (1).
+[type 18]
+chance = 90 10

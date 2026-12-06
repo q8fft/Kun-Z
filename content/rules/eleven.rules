@@ -1,0 +1,7 @@
+key      = eleven
+title    = Eleven a side
+period   = 2:30
+players  = 11
+draw     = extra_time
+extra    = 0:30
+shootout = 5

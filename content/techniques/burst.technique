@@ -1,0 +1,12 @@
+# Faster than anyone, ball and all, for a moment.
+key   = burst
+title = Rocket Burst
+cost  = 3
+wait  = 90
+cpu   = 30
+when  = carry
+[phase]
+ticks = 14
+pose  = 3
+speed = 56
+steer = yes

@@ -1,0 +1,20 @@
+# Not in the original game. Format: content/ai/README.md.
+key   = playmaker
+title = Playmaker (passes, then runs on)
+base  = 0C
+
+# Carrier in midfield: pass (0) or dribble (1).
+[type 0F]
+chance = 85 15
+
+# Attacking half, an unmarked team-mate ahead: pass to him (0).
+[type 05]
+chance = 95 5
+
+# No forward team-mate: pass anyway (0).
+[type 06]
+chance = 70 30
+
+# At the edge of the box: shoot, pass, push on, go wide.
+[type 04]
+chance = 25 60 5 10

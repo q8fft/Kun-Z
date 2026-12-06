@@ -1,0 +1,10 @@
+# Cup - the rules of the Fukumoto Cup (content/tournaments/cup.tournament):
+# short halves, and a draw goes to extra time where the first goal wins.
+# The game's tournament: two halves of 1:30, a draw is a loss.
+# Format: content/rules/README.md.
+key         = cup
+title       = Cup
+period      = 0:20          # each half
+draw        = extra_time
+extra       = 1:00
+golden_goal = yes

@@ -1,0 +1,24 @@
+# Not in the original game. Format: content/ai/README.md.
+key   = dribbler
+title = Dribbler (keeps the ball)
+base  = 0C
+
+# Own third and midfield: pass (0) or dribble (1).
+[type 10]
+chance = 5 95
+[type 0F]
+chance = 5 95
+
+# Attacking half, under pressure: pass (0) or go on.
+[type 09]
+chance = 5 95
+
+# Free, and under pressure: shoot, carry on, go wide.
+[type 07]
+chance = 15 60 25
+[type 08]
+chance = 15 55 30
+
+# At the edge of the box: shoot, pass, push on, go wide.
+[type 04]
+chance = 35 0 55 10

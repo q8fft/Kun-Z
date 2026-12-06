@@ -1,0 +1,6 @@
+# Test fixture for the paged team list (tests/routes-mod/paged.txt); not game content.
+key   = t04
+title = test team t04
+base  = 06
+name  = 0B 0D
+kit   = 0F 30 26 0F 14 26

@@ -1,0 +1,24 @@
+# Raijin Drive - the first special shot that is not in the original game.
+# Format: engine/shots.h (hex numbers). The ball zig-zags while it climbs,
+# turns toward the goal and dives, then skims the ground into the net.
+key    = raijin
+title  = Raijin Drive (lightning zig-zag)
+speed  = 30                 # 6 px per tick at launch
+sound  = thunderclap        # content/sounds
+sprite = 00                 # ball sprite row of the original shots
+
+[phase 1]                   # climb and zig-zag for 16 ticks
+wave   = y 1 0C             # 12 px left/right, switching every 2 ticks
+add    = z 0180             # rise 1.5 px per tick
+count  = up
+until  = count 10
+then   = phase 2 aim_goal speed 20
+
+[phase 2]                   # dive at the goal, faster
+sprite = 10
+add    = z -0200
+until  = z_ground
+then   = phase 3
+
+[phase 3]                   # skim along the ground
+move   = yes

@@ -1,0 +1,11 @@
+# The factory yard: belts carry the play along both wings, springs wait in midfield,
+# and oil makes the middle quick.
+key     = factory
+title   = The factory yard
+base    = 2
+palette = 10 30 0F 2D 28 0F 00
+zone    = 0100 0058 0200 0028 belt 0140 0000
+zone    = 0100 0130 0200 0028 belt -0140 0000
+zone    = 01A0 00B0 00C0 0050 speed 140
+zone    = 0150 00C8 0020 0018 spring 0500
+zone    = 0290 00C8 0020 0018 spring 0500

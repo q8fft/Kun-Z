@@ -1,0 +1,9 @@
+# cage.stadium - football in a cage: no throw-ins, no corners, no goal kicks (not in the game).
+#
+# Play it with --stadium cage. The boards stand inside the touchlines and the ball
+# comes off them with most of its speed.
+key     = cage
+title   = The cage: off the boards and on
+base    = 2
+palette = 00 10 30 0F 16 27 0F
+walls   = 85 40 40

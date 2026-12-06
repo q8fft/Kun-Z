@@ -1,0 +1,24 @@
+# Brawl cup - Ippon against everyone, fists first.
+key   = brawl_cup
+title = Brawl cup
+rules = brawl
+team  = ippon
+ending = champions              # its own story: scenes/
+
+[round]
+opponent = fukumoto
+stadium  = mud
+scenes   = 0
+roster   = 1
+before   = rooftop
+halftime = mudtalk
+
+[round]
+opponent = 08
+stadium  = rink
+scenes   = 4
+roster   = 2
+
+[round]                         # the game's finalist
+scenes   = B
+roster   = 3

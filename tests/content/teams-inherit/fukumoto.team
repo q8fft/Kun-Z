@@ -1,0 +1,20 @@
+# Test fixture: content/teams/fukumoto.team without its gameplay attributes
+# (tests/routes-mod/team6_inherit.txt). Every player and tactic value is
+# inherited from base 03, so the run must equal the first team6 golden.
+# Fukumoto Gakuen - the first team added to Kun-Z. Not in the original game.
+# Format: content/teams/README.md. Values are hex.
+key         = fukumoto
+title       = Fukumoto Gakuen (福本学園)
+# Original team whose data fills every attribute not given here (AI level,
+# tactics, player stats, special shots, sprite graphics, panels): 03.
+base        = 03
+# Name in the game's own kanji glyphs ($937E): 福 0A, 本 06, 学 07, 園 08.
+name        = 0A 06 07 08
+# Score screen at a goal: 3 glyph blocks, 00 = blank (the game writes 熱 00 血).
+short_name  = 0A 00 06
+# Sprite sub-palettes (NES colours): 0F 30 26 = outline, white, skin
+# (as every original team); 0F 27 26 = outline, orange shirt, skin.
+kit         = 0F 30 26 0F 27 26
+# When the team meets itself, side 2 wears purple.
+clash_kit   = 0F 30 26 0F 13 26
+

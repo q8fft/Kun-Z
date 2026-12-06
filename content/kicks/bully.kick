@@ -1,0 +1,8 @@
+# Bully: who needs a goal when there is somebody to hit?
+key     = bully
+title   = Bully shot
+[pass]
+speed   = 160
+loft    = 8
+[shot]
+aim     = opponent

@@ -1,0 +1,822 @@
+# NESRecomp configuration for Nekketsu Koukou Dodgeball-bu - Soccer Hen (J)
+# Banking, dispatch tables and hook sites of the game.
+# Hook sites must be content-keyed (length + crc32), never raw ROM bytes.
+[game]
+output_prefix = "nekketsu_soccer"
+name = "Nekketsu Koukou Dodgeball-bu: Soccer Hen (Recomp)"
+cycle_accurate = true
+# Discovery roots: interpreter misses merged from --miss-log runs
+# (boot, menus, tests/routes/play_s1/s2). 99.8% native over 30000 frames.
+cycle_seed_file = "cycle_seeds.txt"
+
+# Hook sites (content-keyed; the plugins live in recomp/extras/).
+# NMI vector target, BIT $E7 / BPL: probe recomp/extras/nmi_probe.c.
+[[mod_function_hook]]
+id = "kunz.nmi-probe"
+addr = 0xFF7C
+length = 4
+crc32 = 0xE6A0BB33
+
+# Registry teams (recomp/extras/teams.c).
+# Practice cursor drawer $94F2 (8K bank 6): row 6 only.
+[[mod_function_hook]]
+id = "kunz.teams.cursor"
+addr = 0x94F2
+length = 8
+crc32 = 0x0B8E66E8
+
+# Practice cursor -> team id map $95A8: when a cursor is on row 6.
+[[mod_function_hook]]
+id = "kunz.teams.map"
+addr = 0x95A8
+length = 8
+crc32 = 0xBA210B70
+
+# Practice select handler $94A6 (per frame): draws row 6's name.
+[[mod_function_hook]]
+id = "kunz.teams.select"
+addr = 0x94A6
+length = 8
+crc32 = 0xA50A7A0E
+
+# VS screen long-name drawer, after its string pointer is set ($9441).
+# Kit loader: it pushes $0509 at $D0D0 and stores it back at $D0EF; the
+# store gets the real id, which the policy's view of the push is not.
+[[mod_function_hook]]
+id = "kunz.teams.kit_id"
+addr = 0xD0EF
+length = 8
+crc32 = 0x056678F7
+
+# Kit loader, after both kit pointers are set ($D0F2, fixed bank).
+[[mod_function_hook]]
+id = "kunz.teams.kit"
+addr = 0xD0F2
+length = 8
+crc32 = 0xAC438BDA
+
+[[mod_function_hook]]
+id = "kunz.teams.shortname"
+addr = 0x9277
+length = 8
+crc32 = 0x0DFE8E52
+
+[[mod_function_hook]]
+id = "kunz.teams.lineup"
+addr = 0x9DF0
+length = 8
+crc32 = 0xF7A2AFB1
+
+[[mod_function_hook]]
+id = "kunz.teams.list_enter"
+addr = 0x9497
+length = 8
+crc32 = 0xB5BED354
+
+[[mod_function_hook]]
+id = "kunz.play.stamina"
+addr = 0xB171
+length = 8
+crc32 = 0xA506AA68
+
+[[mod_function_hook]]
+id = "kunz.play.speed"
+addr = 0x9F9F
+length = 8
+crc32 = 0x25B2326A
+
+[[mod_function_hook]]
+id = "kunz.play.shot_step"
+addr = 0xB333
+length = 8
+crc32 = 0x9C4E6E00
+
+[[mod_function_hook]]
+id = "kunz.play.shot"
+addr = 0xB345
+length = 8
+crc32 = 0xDF0B9C14
+
+[[mod_function_hook]]
+id = "kunz.play.shot_any"
+addr = 0xB358
+length = 8
+crc32 = 0x5EAD1CA4
+
+[[mod_function_hook]]
+id = "kunz.play.ai"
+addr = 0xAB3A
+length = 8
+crc32 = 0xF24FA7A5
+
+[[mod_function_hook]]
+id = "kunz.play.pressing"
+addr = 0x8715
+length = 8
+crc32 = 0x444BE080
+
+[[mod_function_hook]]
+id = "kunz.play.zone"
+addr = 0x8740
+length = 8
+crc32 = 0x2985865C
+
+[[mod_function_hook]]
+id = "kunz.play.formation"
+addr = 0x974A
+length = 8
+crc32 = 0xA2907425
+
+# Owned routines (engine/): entry of the AI decision roll
+# 05:AB00. The engine's C port runs in shadow mode (--shadow) on every call.
+[[mod_function_hook]]
+id = "kunz.engine.decide"
+addr = 0xAB00
+length = 8
+crc32 = 0xAEDF114A
+
+# Tactics (engine/tactics.c): entries of the zone flag
+# 0C:8737 and the formation target 0C:96D9. Shadowed with --shadow; run by
+# the engine for a team with a content tactic (`tactic = <key>`).
+[[mod_function_hook]]
+id = "kunz.engine.zone"
+addr = 0x8737
+length = 8
+crc32 = 0x98DDD00A
+
+[[mod_function_hook]]
+id = "kunz.engine.formation"
+addr = 0x96D9
+length = 8
+crc32 = 0xED1835AD
+
+# Content special shots (engine/shots.h): for ids above
+# $95 the engine supplies the launch speed (0D:AB3E), the per-tick flight
+# (dispatcher 0D:AC6F) and the ball sprite (0D:A9ED). Original ids run the ROM.
+[[mod_function_hook]]
+id = "kunz.shots.launch"
+addr = 0xAB3E
+length = 8
+crc32 = 0xBA35DE70
+
+[[mod_function_hook]]
+id = "kunz.shots.tick"
+addr = 0xAC6F
+length = 8
+crc32 = 0x72BD0863
+
+[[mod_function_hook]]
+id = "kunz.shots.sprite"
+addr = 0xA9ED
+length = 8
+crc32 = 0xB979D67C
+
+# What a content shot does to the players it touches (engine/shots.h [hit],
+# [keeper]; bank 09's contact code and the fall set-up 0D:A1CA).
+[[mod_function_hook]]
+id = "kunz.shots.hit"
+addr = 0xB9C4
+length = 8
+crc32 = 0x5C348896
+
+[[mod_function_hook]]
+id = "kunz.shots.hit_ball"
+addr = 0xB9D1
+length = 8
+crc32 = 0x3A2DB980
+
+[[mod_function_hook]]
+id = "kunz.shots.hit_active"
+addr = 0xBAA7
+length = 8
+crc32 = 0x69F969B6
+
+[[mod_function_hook]]
+id = "kunz.shots.keeper"
+addr = 0xBA31
+length = 8
+crc32 = 0x00777F24
+
+[[mod_function_hook]]
+id = "kunz.shots.keeper_active"
+addr = 0xBADD
+length = 8
+crc32 = 0x2237B299
+
+[[mod_function_hook]]
+id = "kunz.shots.knock"
+addr = 0xA243
+length = 8
+crc32 = 0x17017589
+
+# Content match rules (recomp/extras/engine_glue.c, engine/rules.h): enabled by --rules.
+[[mod_function_hook]]
+id = "kunz.rules.start"
+addr = 0xE886
+length = 8
+crc32 = 0x583F65E8
+
+[[mod_function_hook]]
+id = "kunz.rules.end"
+addr = 0x8D47
+length = 8
+crc32 = 0x33FBD936
+
+# Player art (recomp/extras/team_art.c): observation only (callbacks return 0),
+# which object each OAM slot belongs to. Enabled when a team has art.
+[[mod_function_hook]]
+id = "kunz.art.draw"
+addr = 0xDA05
+length = 8
+crc32 = 0xAE2B154D
+
+[[mod_function_hook]]
+id = "kunz.art.hide"
+addr = 0xD191
+length = 8
+crc32 = 0x3269F56A
+
+[[mod_function_hook]]
+id = "kunz.art.dma"
+addr = 0xFECE
+length = 8
+crc32 = 0xE20A0AD6
+
+# Stadiums (engine/ground.c): the ground's gameplay
+# readers. The six routine entries are shadowed with --shadow and run by the
+# engine for a content stadium (--stadium KEY); ball_decay and kick are
+# value substitutions inside larger routines; select sets the base ground.
+
+[[mod_function_hook]]
+id = "kunz.ground.slide"
+addr = 0x9DE1
+length = 8
+crc32 = 0x8DC1B436
+
+[[mod_function_hook]]
+id = "kunz.ground.decay"
+addr = 0x9E05
+length = 8
+crc32 = 0x4823A027
+
+[[mod_function_hook]]
+id = "kunz.ground.fric_x"
+addr = 0xA716
+length = 8
+crc32 = 0x62690E8F
+
+[[mod_function_hook]]
+id = "kunz.ground.fric_y"
+addr = 0xA756
+length = 8
+crc32 = 0x3ED54E22
+
+[[mod_function_hook]]
+id = "kunz.ground.bounce"
+addr = 0xA7AE
+length = 8
+crc32 = 0x2682FABE
+
+[[mod_function_hook]]
+id = "kunz.ground.stones"
+addr = 0xB3BA
+length = 8
+crc32 = 0xF358D539
+
+[[mod_function_hook]]
+id = "kunz.ground.ball_decay"
+addr = 0xA67E
+length = 8
+crc32 = 0xC4685C9B
+
+[[mod_function_hook]]
+id = "kunz.ground.kick"
+addr = 0xA2FF
+length = 8
+crc32 = 0x58FFB30D
+
+[[mod_function_hook]]
+id = "kunz.ground.select"
+addr = 0xE672
+length = 8
+crc32 = 0x0F5B39AC
+
+# Content tournaments (recomp/extras/tour_glue.c, engine/tournament.h):
+# where the game consumes its round tables, a content tournament's round
+# gives the value. Enabled by --tournament.
+[[mod_function_hook]]
+id = "kunz.tour.before"
+addr = 0xE681
+length = 8
+crc32 = 0x14786DA2
+
+[[mod_function_hook]]
+id = "kunz.tour.halftime"
+addr = 0xEC3F
+length = 8
+crc32 = 0x801C5626
+
+[[mod_function_hook]]
+id = "kunz.tour.result"
+addr = 0xE9F9
+length = 8
+crc32 = 0x89AA1A0D
+
+[[mod_function_hook]]
+id = "kunz.tour.ending"
+addr = 0xEEBD
+length = 8
+crc32 = 0x41D71F57
+
+[[mod_function_hook]]
+id = "kunz.tour.vs"
+addr = 0xE696
+length = 8
+crc32 = 0xEE2C5D1E
+
+[[mod_function_hook]]
+id = "kunz.tour.ground"
+addr = 0xE7C8
+length = 8
+crc32 = 0x2CEB5B4F
+
+[[mod_function_hook]]
+id = "kunz.tour.opponent"
+addr = 0xE7CE
+length = 8
+crc32 = 0xBE1B91BD
+
+[[mod_function_hook]]
+id = "kunz.tour.music"
+addr = 0xE85D
+length = 8
+crc32 = 0x17A2EF1E
+
+[[mod_function_hook]]
+id = "kunz.tour.roster"
+addr = 0xE9E7
+length = 8
+crc32 = 0xAE8FF705
+
+[[mod_function_hook]]
+id = "kunz.tour.final"
+addr = 0xE525
+length = 8
+crc32 = 0xDE98221E
+
+[[mod_function_hook]]
+id = "kunz.tour.half_scene"
+addr = 0xEC5A
+length = 8
+crc32 = 0x50716FF9
+
+[[mod_function_hook]]
+id = "kunz.tour.half_music"
+addr = 0xECB4
+length = 8
+crc32 = 0x00826D0E
+
+[[mod_function_hook]]
+id = "kunz.tour.password"
+addr = 0xE584
+length = 8
+crc32 = 0xAFEA9096
+
+[[mod_function_hook]]
+id = "kunz.tour.code"
+addr = 0xA93C
+length = 8
+crc32 = 0x8D5EB117
+
+[[mod_function_hook]]
+id = "kunz.tour.script1"
+addr = 0x829E
+length = 8
+crc32 = 0x58B38790
+
+[[mod_function_hook]]
+id = "kunz.tour.script2"
+addr = 0x82C6
+length = 8
+crc32 = 0xDAB8AD38
+
+[[mod_function_hook]]
+id = "kunz.tour.script3"
+addr = 0x82D8
+length = 8
+crc32 = 0x13D702CE
+
+[[mod_function_hook]]
+id = "kunz.tour.script4"
+addr = 0x82E9
+length = 8
+crc32 = 0xDDD96A8E
+
+# The sound driver (16K bank 5, engine/sound.c): shadow and content audio.
+[[mod_function_hook]]
+id = "kunz.sound.request"
+addr = 0x8026
+length = 8
+crc32 = 0x44236B6A
+
+[[mod_function_hook]]
+id = "kunz.sound.update"
+addr = 0x8196
+length = 8
+crc32 = 0x018A61E4
+
+[[mod_function_hook]]
+id = "kunz.sound.updated"
+addr = 0x8204
+length = 8
+crc32 = 0x1343C90A
+
+# Players' own abilities (recomp/extras/abilities.c): ball contact tests and kicks.
+[[mod_function_hook]]
+id = "kunz.ability.near"
+addr = 0xB518
+length = 8
+crc32 = 0xDFFEE6BC
+
+[[mod_function_hook]]
+id = "kunz.ability.body"
+addr = 0xB670
+length = 8
+crc32 = 0x8E455B7D
+
+[[mod_function_hook]]
+id = "kunz.ability.action"
+addr = 0xB68E
+length = 8
+crc32 = 0xEF74F456
+
+[[mod_function_hook]]
+id = "kunz.ability.contact"
+addr = 0xB952
+length = 8
+crc32 = 0x236D2601
+
+[[mod_function_hook]]
+id = "kunz.ability.power"
+addr = 0xA919
+length = 8
+crc32 = 0x3949270F
+
+[[mod_function_hook]]
+id = "kunz.pace.draw"
+addr = 0xDCB1
+length = 8
+crc32 = 0x8ED393AA
+
+[[mod_function_hook]]
+id = "kunz.pace.screen"
+addr = 0xC15E
+length = 8
+crc32 = 0x580FD485
+
+[[mod_function_hook]]
+id = "kunz.pace.wait"
+addr = 0xE4F3
+length = 8
+crc32 = 0x97F487CA
+
+[[mod_function_hook]]
+id = "kunz.ability.curve"
+addr = 0xA95D
+length = 8
+crc32 = 0xB0E981DE
+
+[[mod_function_hook]]
+id = "kunz.ability.bodyhit"
+addr = 0xB673
+length = 8
+crc32 = 0x01B30A31
+
+[[mod_function_hook]]
+id = "kunz.ability.actionhit"
+addr = 0xB691
+length = 8
+crc32 = 0x5E4E2867
+
+# A content stadium's own ground colours (recomp/extras/stadium_art.c).
+[[mod_function_hook]]
+id = "kunz.stadium.palette"
+addr = 0xD0C1
+length = 8
+crc32 = 0xF90BF8C6
+
+# Roles of content tactics: a positioning player's target, every tick.
+[[mod_function_hook]]
+id = "kunz.tactics.role"
+addr = 0x962D
+length = 8
+crc32 = 0x55595015
+
+# The player/ball box tests (engine/contact.c), shadowed with --shadow.
+
+[[mod_function_hook]]
+id = "kunz.engine.contact_body"
+addr = 0xB63E
+length = 8
+crc32 = 0x0B5F2897
+
+[[mod_function_hook]]
+id = "kunz.engine.contact_action"
+addr = 0xB674
+length = 8
+crc32 = 0x9C2F7A73
+
+# Motion of the ball and players (engine/motion.c): shadowed with --shadow;
+# flight also runs live for a stadium with its own gravity or wind.
+
+[[mod_function_hook]]
+id = "kunz.motion.flight"
+addr = 0xB573
+length = 8
+crc32 = 0xC5612E51
+
+[[mod_function_hook]]
+id = "kunz.motion.run"
+addr = 0xB523
+length = 8
+crc32 = 0xD810E09F
+
+[[mod_function_hook]]
+id = "kunz.motion.velocity"
+addr = 0xB5DD
+length = 8
+crc32 = 0xAC5AF80E
+
+# The lines of the pitch (engine/field.c): shadowed; a content stadium's walls.
+[[mod_function_hook]]
+id = "kunz.field.test"
+addr = 0xB53B
+length = 8
+crc32 = 0xF4491A01
+
+# Goals of a stadium's own size (engine/goal.c).
+[[mod_function_hook]]
+id = "kunz.goal.in"
+addr = 0xB190
+length = 8
+crc32 = 0x533688F6
+
+[[mod_function_hook]]
+id = "kunz.goal.out"
+addr = 0xB1C5
+length = 8
+crc32 = 0xC859CBEF
+
+[[mod_function_hook]]
+id = "kunz.goal.aim"
+addr = 0xB0B4
+length = 8
+crc32 = 0xB2698B44
+
+# The ball's state machine (engine/ball.c), shadowed with --shadow.
+[[mod_function_hook]]
+id = "kunz.ball.turn"
+addr = 0xA44C
+length = 8
+crc32 = 0x0177DABA
+
+# How a kicked ball leaves the player (engine/kicks.c): the ports shadowed with --shadow;
+# live for a player with a kick of his own. aim and roll are content only.
+[[mod_function_hook]]
+id = "kunz.kick.pass_target"
+addr = 0xB24C
+length = 8
+crc32 = 0xCCEB1327
+
+[[mod_function_hook]]
+id = "kunz.kick.pass_way"
+addr = 0xB1DD
+length = 8
+crc32 = 0x4D8EB0F8
+
+[[mod_function_hook]]
+id = "kunz.kick.pass_flight"
+addr = 0xB680
+length = 8
+crc32 = 0xB2698B44
+
+[[mod_function_hook]]
+id = "kunz.length.tick"
+addr = 0x8000
+length = 8
+crc32 = 0xE8D81DA4
+
+[[mod_function_hook]]
+id = "kunz.length.zones"
+addr = 0x8003
+length = 8
+crc32 = 0xBF2FFDB1
+
+[[mod_function_hook]]
+id = "kunz.length.contacts"
+addr = 0x8006
+length = 8
+crc32 = 0x3321810B
+
+[[mod_function_hook]]
+id = "kunz.length.phase"
+addr = 0x800F
+length = 8
+crc32 = 0x6FFBA171
+
+[[mod_function_hook]]
+id = "kunz.length.ball"
+addr = 0x802A
+length = 8
+crc32 = 0x9F5E7849
+
+[[mod_function_hook]]
+id = "kunz.length.players"
+addr = 0x8056
+length = 8
+crc32 = 0x64909181
+
+[[mod_function_hook]]
+id = "kunz.length.player"
+addr = 0x805B
+length = 8
+crc32 = 0x73612745
+
+[[mod_function_hook]]
+id = "kunz.length.drawing"
+addr = 0x8076
+length = 8
+crc32 = 0x0CC30171
+
+[[mod_function_hook]]
+id = "kunz.length.place"
+addr = 0x964B
+length = 8
+crc32 = 0x8387190D
+
+[[mod_function_hook]]
+id = "kunz.kick.direction"
+addr = 0xB3AB
+length = 8
+crc32 = 0xEB4E0E22
+
+[[mod_function_hook]]
+id = "kunz.kick.aim"
+addr = 0xB0F6
+length = 8
+crc32 = 0x9002C238
+
+[[mod_function_hook]]
+id = "kunz.kick.roll"
+addr = 0xB1C9
+length = 8
+crc32 = 0x7230B67D
+
+# Players' own tackles (recomp/extras/moves.c).
+[[mod_function_hook]]
+id = "kunz.move.tackles"
+addr = 0xBCA2
+length = 8
+crc32 = 0x6C5457AB
+
+[[mod_function_hook]]
+id = "kunz.move.clash"
+addr = 0xBECC
+length = 8
+crc32 = 0xB07CF7ED
+
+[[mod_function_hook]]
+id = "kunz.move.slide"
+addr = 0xBE50
+length = 8
+crc32 = 0x29358399
+
+[[mod_function_hook]]
+id = "kunz.move.slide_loss"
+addr = 0xBE53
+length = 8
+crc32 = 0xC6128B5B
+
+[[mod_function_hook]]
+id = "kunz.move.charge_hit"
+addr = 0xBEFF
+length = 8
+crc32 = 0x30B4E2E3
+
+[[mod_function_hook]]
+id = "kunz.move.charge_loss"
+addr = 0xBF07
+length = 8
+crc32 = 0x96DF1AE8
+
+[[mod_function_hook]]
+id = "kunz.move.fall"
+addr = 0xA23A
+length = 8
+crc32 = 0xBCE11B3E
+
+[[mod_function_hook]]
+id = "kunz.move.slide_after"
+addr = 0xBE5D
+length = 8
+crc32 = 0xEA5E1F95
+
+[[mod_function_hook]]
+id = "kunz.move.charge_after"
+addr = 0xBF11
+length = 8
+crc32 = 0x28AAAA72
+
+[[mod_function_hook]]
+id = "kunz.move.fall_after"
+addr = 0xA246
+length = 8
+crc32 = 0xDBA09685
+
+[[mod_function_hook]]
+id = "kunz.rules.goal"
+addr = 0x8E78
+length = 8
+crc32 = 0xEF0DC290
+
+[[mod_function_hook]]
+id = "kunz.rules.knockdown"
+addr = 0xA1F0
+length = 8
+crc32 = 0xFF1B4B49
+
+[[mod_function_hook]]
+id = "kunz.setup.teams"
+addr = 0x94B0
+length = 8
+crc32 = 0xBE029FA9
+
+[[mod_function_hook]]
+id = "kunz.setup.grounds"
+addr = 0x95BE
+length = 8
+crc32 = 0x9486E9D1
+
+[[mod_function_hook]]
+id = "kunz.teams.lineup_edit"
+addr = 0x9954
+length = 8
+crc32 = 0xC7E0106A
+
+[[mod_function_hook]]
+id = "kunz.teams.tour_lineup"
+addr = 0x973B
+length = 8
+crc32 = 0x05C78080
+
+[[mod_function_hook]]
+id = "kunz.tour.team"
+addr = 0xE580
+length = 8
+crc32 = 0xE2544B3A
+
+[[mod_function_hook]]
+id = "kunz.setup.paused"
+addr = 0xE8B2
+length = 8
+crc32 = 0xCE0E554F
+
+[[mod_function_hook]]
+id = "kunz.setup.title"
+addr = 0xEBAF
+length = 8
+crc32 = 0xB8ADDEEB
+
+[[mod_function_hook]]
+id = "kunz.teams.goal"
+addr = 0x8E5A
+length = 8
+crc32 = 0xF5D1CEF2
+
+# Players' own actions (recomp/extras/techniques.c): their state machine.
+[[mod_function_hook]]
+id = "kunz.technique"
+addr = 0x9B75
+length = 8
+crc32 = 0xF61E2684
+
+# Content scenes (extras/scenes.c): the title logo, with --scene.
+[[mod_function_hook]]
+id = "kunz.scene.start"
+addr = 0xEAE6
+length = 8
+crc32 = 0x004B0F22
+
+# The game's own stories (extras/scenes.c): a content scene with `replaces = ID` is told in its place.
+# The scene routine's two entries in bank 4: 04:809E (04:8000) and 04:8030 (half time, 0F:FD31).
+[[mod_function_hook]]
+id = "kunz.story.run"
+addr = 0x809E
+length = 8
+crc32 = 0xB98ED9C7
+
+[[mod_function_hook]]
+id = "kunz.story.half"
+addr = 0x8030
+length = 8
+crc32 = 0xB98ED9C7

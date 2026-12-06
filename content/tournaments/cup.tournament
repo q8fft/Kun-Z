@@ -1,0 +1,23 @@
+# Fukumoto Cup - a three-round tournament the original game does not have.
+# Format: content/tournaments/README.md. Play it with:
+#   NekketsuSoccer.exe nekketsu_soccer_j.nes --content content --tournament cup
+# then choose the tournament (1P) on the title screen.
+key   = cup
+title = Fukumoto Cup
+rules = cup                 # content/rules/cup.rules for every match
+
+[round]                     # round 1: a team that exists only as content
+opponent = fukumoto         # content/teams/fukumoto.team
+stadium  = mud              # content/stadiums/mud.stadium
+music    = 13
+roster   = 1
+scenes   = 0
+
+[round]                     # round 2: an original team on a content pitch
+opponent = 05
+stadium  = rink             # content/stadiums/rink.stadium
+music    = 11
+scenes   = 3                # the halftime and result scenes of the game's round 4
+
+[round]                     # the final: the game's final round, opponent and all
+scenes   = B

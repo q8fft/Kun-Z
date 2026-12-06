@@ -1,0 +1,37 @@
+# Before the Brawl cup: Ippon's captain calls his team to the roof.
+# Format: content/scenes/README.md
+key    = rooftop
+title  = On the roof
+detail = 2
+
+[moment]                        # the town at sunset, sliding by
+time    = 4
+fade    = in
+music   = 19
+picture = sunset.png at 0 0
+picture = school.png at 0 0 to -80 0
+
+[moment]
+time    = 2
+picture = sunset.png at 0 0
+picture = school.png at -80 0
+player  = ippon 1 at 280 174 to 150 174 pose 1 2 3 2
+say     = القائد: كأس الشجار يبدأ اليوم!
+
+[moment]
+picture = sunset.png at 0 0
+picture = school.png at -80 0
+player  = ippon 1 at 150 174
+player  = ippon 2 at -20 164 to 70 164 pose 1 2 3 2 right
+player  = ippon 3 at -50 176 to 40 176 pose 1 2 3 2 right
+time    = 2
+say     = ياسو: ومن خصمنا الأول؟
+
+[moment]
+time    = 0.6
+shake   = 4
+sound   = 28
+picture = sunset.png at 0 0
+picture = school.png at -80 0
+player  = ippon 1 at 128 174 size 3
+say     = القائد: فوكوموتو. وعلى أرض من الوحل!

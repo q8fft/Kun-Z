@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Kun-Z — الموسيقى</title>
+<link rel="stylesheet" href="style.css">
+<aside id="start">
+  <h2>ألحاني</h2>
+  <div id="own"></div>
+  <h2>ابدأ من لحن</h2>
+  <div id="originals"></div>
+  <h2>من اللعبة</h2>
+  <small>انقر لتسمعه. تختاره حيث تختار لحنًا.</small>
+  <div id="game"></div>
+  <a class="file" href="tune.html">افتحها في الورشة: ترى كيف بُنيت وتغيّر فيها</a>
+</aside>
+<main>
+  <header>
+    <input id="name" maxlength="40" aria-label="اسم اللحن" placeholder="اسم اللحن">
+    <button id="save" class="go">احفظ</button>
+    <button id="undo" title="Ctrl+Z">تراجع</button>
+    <button id="remove" hidden>احذف</button>
+    <span id="said" role="status"></span>
+  </header>
+  <div id="where"></div>
+  <div id="field" dir="ltr"><canvas id="map" width="1024" height="336"></canvas></div>
+  <section id="thing"></section>
+  <div id="try">
+    <button id="play" class="go" title="مسافة">اعزف هذا الجزء</button>
+    <button id="all" class="go">اعزف اللحن كله</button>
+    <span class="gap"></span>
+    <select id="rival" aria-label="الخصم"></select>
+    <button id="match">العب عليه مباراة</button>
+  </div>
+</main>
+<aside id="tune"></aside>
+<script src="en.js"></script>
+<script src="common.js"></script>
+<script src="art.js"></script>
+<script src="maker.js"></script>
+<script src="song.js"></script>
+</html>

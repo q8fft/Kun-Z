@@ -1,0 +1,17 @@
+# Crunch - a tackle that hurts (content/moves). "frames pitch volume"
+key      = crunch
+title    = Crunch
+priority = 50
+
+[pulse2]
+duty = 25
+2 a4 15
+2 d4 14
+4 a3 12
+6 d3 8
+
+[noise]
+2 4 15
+4 9 14
+8 C 10
+10 E 6

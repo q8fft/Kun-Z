@@ -1,0 +1,7 @@
+# Brawl: a goal counts three, every opponent on the ground one. First to fifteen.
+key       = brawl
+title     = Brawl
+period    = 5:00
+goal      = 3
+knockdown = 1
+target    = 15

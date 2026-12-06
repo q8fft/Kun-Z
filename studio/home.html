@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Kun-Z</title>
+<link rel="stylesheet" href="style.css">
+<main class="home">
+  <section>
+    <h1>العب</h1>
+    <button id="whole" class="go">اللعبة كاملة</button>
+    <h2>مباراة الآن</h2>
+    <div class="row"><select id="side" aria-label="فريقك"></select> <select id="rival" aria-label="الخصم"></select> <select id="place" aria-label="الملعب"></select> <button id="match" class="go">العب</button></div>
+    <h2>البطولات</h2>
+    <ul id="cups"></ul>
+  </section>
+  <section>
+    <h1>اصنع</h1>
+    <div id="makers">
+      <a href="index.html"><b>تسديدة</b>تطير كما تريد، وتراها فورًا</a>
+      <a href="team.html"><b>فريق</b>ألوانه ولاعبوه ورسومهم وقدراتهم</a>
+      <a href="plan.html"><b>خطة</b>أين يقف كل لاعب، ومن يراقب</a>
+      <a href="mind.html"><b>شخصية</b>ماذا يفعل اللاعب في كل موقف</a>
+      <a href="stadium.html"><b>ملعب</b>أرضه وطقسه وما عليها وموسيقاه</a>
+      <a href="song.html"><b>لحن</b>تكتبه بالفأرة، وتعزفه اللعبة</a>
+      <a href="sound.html"><b>صوت</b>ترسمه خطًا، وتسمعه فورًا</a>
+      <a href="scene.html"><b>قصة</b>تمثّلها اللعبة قبل المباراة أو بعدها</a>
+      <a href="cup.html"><b>بطولة</b>من تواجه، وأين، وبأي قوانين</a>
+    </div>
+    <h2>ما صنعته</h2>
+    <ul id="made"></ul>
+    <div class="row">
+      <label class="file">أضف ملفًا من صديق…<input id="bring" type="file" accept=".kunz"></label>
+      <button id="example">أضف المثال الجاهز</button>
+    </div>
+    <p><span id="said" role="status"></span></p>
+  </section>
+</main>
+<script src="en.js"></script>
+<script src="common.js"></script>
+<script src="home.js"></script>
+</html>

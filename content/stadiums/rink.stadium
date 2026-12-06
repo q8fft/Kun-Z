@@ -1,0 +1,14 @@
+# rink.stadium - an ice rink in the concrete stadium (not in the game).
+#
+# Play it with --stadium rink. The look is the concrete ground's (base 2);
+# the ice rules (long slides, kicks that skid on) come from this file.
+key           = rink
+title         = Rink: ice in the city
+base          = 2
+palette       = 31 30 0F 21 11 0F 21     # blue ice (game concrete: 10 30 0F 00 00 0F 00)
+
+slide         = yes     # the game's ice rule, on this ground
+slide_speed   = 50      # speed of a slide start (game ice: 40)
+player_decay  = 01      # slides last (game ice: 02)
+roll_friction = 0004    # the ball runs and runs (game ice: 0008)
+stones        = none

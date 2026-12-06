@@ -1,0 +1,75 @@
+# Ippon Gakuen - strong, slow, and never alone: nine players, three on the bench.
+# Format: content/teams/README.md
+key         = ippon
+title       = Ippon Gakuen
+base        = 05
+name        = 1A 06 07 08           # 一本学園
+short_name  = 1A 00 06
+kana_name   = いつぽん
+kit         = 0F 30 26 0F 15 26
+clash_kit   = 0F 30 26 0F 00 26
+kit_pattern = hoops 30 2
+pressing    = 03
+
+[player 1]
+kana    = ごうけつ
+technique = quake
+stamina = 3C
+speed   = 02
+charge  = bulldozer
+slide   = scythe
+power   = 50
+
+[player 2]
+kana    = やすお
+technique = whirl
+stamina = 38
+speed   = 04
+charge  = bowling
+slide   = scythe
+
+[player 3]
+kana    = げんた
+stamina = 30
+speed   = 06
+charge  = bowling
+
+[player 4]
+kana    = だいすけ
+stamina = 3A
+speed   = 03
+charge  = bulldozer
+
+[player 5]
+kana    = たろう
+technique = burst
+stamina = 2C
+speed   = 08
+charge  = bowling
+
+[player 6]
+kana    = かべお
+stamina = 3C
+speed   = 00
+trap    = 50
+
+[player 7]
+kana    = ひでとし
+technique = whistle
+stamina = 28
+speed   = 0A
+slide   = scythe
+
+[player 8]
+kana    = きんじ
+technique = cannon
+stamina = 34
+speed   = 04
+charge  = bulldozer
+slide   = scythe
+
+[player 9]
+kana    = おおくま
+stamina = 50
+speed   = 00
+charge  = bulldozer

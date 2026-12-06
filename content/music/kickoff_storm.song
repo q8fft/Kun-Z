@@ -1,0 +1,62 @@
+# Kickoff Storm - a match song for Kun-Z (original composition).
+# Format: content/music/README.md. Played on a stadium that names it
+# (content/stadiums/mud.stadium: music = kickoff_storm).
+key   = kickoff_storm
+title = Kickoff Storm
+tempo = 144
+
+[instrument lead]
+duty    = 25
+level   = 13
+shape   = -2x8 -1x16        # softens after the attack, then holds
+release = 6
+
+[instrument second]
+duty    = 50
+level   = 8
+shape   = -1x20
+release = 8
+
+[drum k]                    # kick
+noise = E
+level = 15
+shape = -20x8
+[drum s]                    # snare
+noise = 6
+level = 12
+shape = -10x9
+[drum h]                    # hat
+noise = 2
+level = 6
+shape = -16x4
+
+[pulse1]
+@lead v15 q7 l8 o5
+L
+# A
+[ e g b g >e4< b4 | c e g e >c4< g4 | d f+ a f+ >d4< a4 ]1 b a g f+ e2
+[ e g b g >e4< b4 | c e g e >c4< g4 ]1 a b >c< b a4 f+4 | b4 d+4 f+4 b4
+# B
+g4. e c4 e4 | a4. f+ d4 f+4 | b2 g4 e4 | b4 >e4< b2
+g4. e c4 e4 | a4. f+ d4 f+4 | b4 a g f+4 e4 | d+4 f+4 b2
+
+[pulse2]
+@second v12 q6 l8 o4
+L
+[ r4 e g b4 g4 | r4 c e g4 e4 | r4 d f+ a4 f+4 | r4 g4 b4 g4 ]1
+[ r4 e g b4 g4 | r4 c e g4 e4 | r4 f+ a >c4< a4 | r4 f+4 a4 b4 ]1
+e2 g2 | f+2 a2 | g2 b2 | g2 e2
+e2 g2 | f+2 a2 | g2 b2 | a2 f+2
+
+[triangle]
+q6 l8 o2
+L
+[ e e >e< e e e >e< e ]1 [ c c >c< c c c >c< c ]1 [ d d >d< d d d >d< d ]1 [ e e >e< e ]2
+[ e e >e< e e e >e< e ]1 [ c c >c< c c c >c< c ]1 [ a a >a< a a a >a< a ]1 [ <b b >b b ]2
+[ c c >c< c ]2 [ d d >d< d ]2 [ e e >e< e ]2 [ e e >e< e ]2
+[ c c >c< c ]2 [ d d >d< d ]2 [ e e >e< e ]2 [ <b b >b b ]2
+
+[noise]
+v15 q7 l8
+L
+[ [k h s h]2 ]15 k h s h s16 s16 s s s

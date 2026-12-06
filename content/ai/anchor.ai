@@ -1,0 +1,25 @@
+# Anchor - a defender who reads the game. Not in the original game.
+# Format: content/ai/README.md.
+key   = anchor
+title = Anchor (intercepts, plays it out from the back)
+base  = 0C
+
+# An opponent's lofted pass is in the air: go for the landing point (0) or not.
+[type 1B]
+chance = 100
+
+# Carrier in the own third (zone 0): pass forward (0) or dribble out (1).
+[type 10]
+chance = 80 20
+
+# Pressing the carrier: long sliding tackle (0) or close tackle (1).
+[type 18]
+chance = 20 80
+
+# As a keeper: rush a carrier who enters the box (0) or stay on the line.
+[type 15]
+chance = 70 30
+
+# As a keeper: come out for a pass landing in the box (0) or hold position.
+[type 1C]
+chance = 60 40

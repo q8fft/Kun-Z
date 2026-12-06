@@ -1,0 +1,20 @@
+# A league against six schools, each met once. Every match counts and a draw is worth a point;
+# after each one a table shows where everybody stands.
+key    = school
+title  = School League
+format = league
+
+[round]
+opponent = 04
+[round]
+opponent = 02
+[round]
+opponent = 05
+stadium  = rink
+[round]
+opponent = 09
+[round]
+opponent = fukumoto
+stadium  = mud
+[round]
+opponent = 0C

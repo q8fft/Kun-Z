@@ -1,0 +1,31 @@
+# The ending of the Brawl cup.
+key    = champions
+title  = Champions
+detail = 2
+
+[moment]
+time    = 3
+fade    = in
+music   = 1A
+picture = night.png at 0 0
+picture = crowd.png at 0 112 steps 2
+player  = ippon 2 at 60 176 right
+player  = ippon 1 at 128 174 size 2
+player  = ippon 3 at 200 176
+
+[moment]
+time    = 1
+picture = night.png at 0 0
+picture = crowd.png at 0 112 steps 2
+player  = ippon 2 at 60 176 right
+player  = ippon 1 at 128 174 size 2
+player  = ippon 3 at 200 176
+say     = أبطال كأس الشجار!
+say     = والآن... من يتحدانا؟
+
+[moment]
+time    = 2
+fade    = out
+picture = night.png at 0 0
+picture = crowd.png at 0 112 steps 2
+player  = ippon 1 at 128 174 to 300 174 pose 1 2 3 2 right size 2

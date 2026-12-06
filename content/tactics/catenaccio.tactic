@@ -1,0 +1,24 @@
+# catenaccio.tactic - a deep defensive shape with a quick break (not in the game).
+#
+# A team uses it with `tactic = catenaccio` in its .team file. Coordinates are
+# for side 1 (attacking towards x = $380); the engine mirrors them for side 2.
+key   = catenaccio
+title = Catenaccio: five behind the ball, one out on the break
+base  = 0
+
+# Ball-x thresholds (hex) of the defending zone, side 1 / side 2: the zone
+# reaches further up the pitch than any of the game's classes ($01A0-$0200).
+zone  = 0240 01C0
+
+# Target of each slot for ball-zone rows 0-4 (ball deep in our half ... at
+# their goal), "x y" in hex, or "pool N" for one of pool N's four targets.
+slot1 = 180 0A0  1E0 0A0  240 0A0  pool 0   2C0 098
+slot2 = 180 110  1E0 110  240 110  pool 1   2C0 120
+slot3 = 120 0E8  180 0E8  200 0E8  280 0E8  2C0 0E8
+slot4 = 0C0 0A0  0E0 0A0  120 0A0  160 0A0  180 0A0
+slot5 = 0C0 118  0E0 118  120 118  160 118  180 118
+slot6 = 090 0E8  0C0 0E8  100 0E8  180 0E8  200 0E8
+
+# Pools: four targets, one taken at random each time a slot asks.
+pool0 = 300 090  300 090  2E0 0B0  320 0D0
+pool1 = 300 130  300 130  2E0 110  320 0F8

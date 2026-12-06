@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Kun-Z — ورشة الألحان</title>
+<link rel="stylesheet" href="style.css">
+<aside id="start">
+  <h2>نسخي</h2>
+  <div id="own"></div>
+  <h2>ألحان اللعبة</h2>
+  <small>افتح أيًّا منها لترى كيف بُني، وتسمعه، وتغيّر فيه.</small>
+  <div id="songs"></div>
+  <h2>أصوات اللعبة</h2>
+  <div id="sounds"></div>
+</aside>
+<main>
+  <header>
+    <input id="name" maxlength="40" aria-label="اسم النسخة" placeholder="اسم النسخة">
+    <button id="save" class="go">احفظ نسختي</button>
+    <button id="undo" title="Ctrl+Z">تراجع</button>
+    <button id="copy" hidden>انسخها</button>
+    <button id="remove" hidden>احذف</button>
+    <span id="said" role="status"></span>
+  </header>
+  <div id="where"></div>
+  <div id="edit-bar">
+    <button id="mode" title="نغمة في جزء يتكرر: يتغير موضعها المختار وحده، أو كل مواضعها"></button>
+    <button id="copy-notes" title="Ctrl+C">انسخ</button>
+    <button id="cut" title="Ctrl+X">قص</button>
+    <button id="paste" title="Ctrl+V: من النغمة المختارة، فوق ما بعدها">الصق</button>
+    <button id="quiet" title="Delete: يبقى زمنها صمتًا">اجعلها صمتًا</button>
+    <small title="اسحب النغمة لأعلى وأسفل لتغيّر طبقتها، ولليمين واليسار لتغيّر وقتها، ومن طرفها الأيمن لتغيّر طولها. اسحب في مكان فارغ أو اضغط Shift لتختار أكثر من نغمة. انقر صمتًا مرتين لتضع فيه نغمة.">اسحب النغمة لأعلى وأسفل لتغيّر طبقتها، ولليمين واليسار لتغيّر وقتها، ومن طرفها الأيمن لتغيّر طولها. اسحب في مكان فارغ أو اضغط Shift لتختار أكثر من نغمة. انقر صمتًا مرتين لتضع فيه نغمة.</small>
+  </div>
+  <div id="field" dir="ltr"><canvas id="map" width="1024" height="440"></canvas></div>
+  <section id="thing"></section>
+  <div id="try">
+    <button id="play" class="go" title="مسافة">اعزف</button>
+    <button id="here">اعزف من النغمة المختارة</button>
+    <button id="first">اسمع الأصل</button>
+    <span class="gap"></span>
+    <span id="clock"></span>
+  </div>
+</main>
+<aside id="tune"></aside>
+<script src="en.js"></script>
+<script src="common.js"></script>
+<script src="tune.js"></script>
+</html>
