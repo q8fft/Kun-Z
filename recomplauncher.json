@@ -1,0 +1,32 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Kun-Z",
+  "repo": "q8fft/Kun-Z",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your copy of Nekketsu Koukou Dodgeball-bu: Soccer Hen (Famicom, Japan), a .nes file",
+      "help": "Only the unmodified Japanese original works. Nintendo World Cup and Kunio-kun no Nekketsu Soccer League are different games.",
+      "formats": [{ "type": "file", "extensions": ["nes"] }],
+      "dumps": [
+        { "name": "Japan", "size": 262160, "crc32": "4E6E3334" },
+        { "name": "Japan (without header)", "size": 262144, "crc32": "64FD3BA6" }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": ["Kun-Z.exe"],
+    "args": ["--prepare", "{input:game}"],
+    "label": "Compiling the game from your copy (a few minutes)",
+    "done": ["{install}/game/cartridge.nes", "{install}/game/native-82532ce32994/done"]
+  },
+  "start": {
+    "program": ["engine/NekketsuSoccer.exe"],
+    "args": ["{install}/game/cartridge.nes", "--content", "{install}/content", "--content", "{install}/mods/local-studio", "--view", "wide", "--motion", "smooth"],
+    "env": { "KUNZ_NATIVE": "{install}/game/native-82532ce32994" }
+  },
+  "saves": ["{install}/engine/saves", "{install}/mods/local-studio"],
+  "system": { "windows": { "version": "10" } }
+}

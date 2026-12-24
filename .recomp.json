@@ -1,0 +1,27 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Nekketsu Koukou Dodgeball-bu: Soccer Hen",
+  "wikidata": "Q1145485",
+  "system": "NES",
+  "type": "recomp",
+  "original": {
+    "region": "Japan",
+    "serial": "TJC-N3",
+    "sha1": "a8d78b7fcfdce87bbcbf8d34824f42aa7a98b182"
+  },
+  "project": "Kun-Z",
+  "status": "complete",
+  "targets": ["Windows"],
+  "toolchain": "NESRecomp",
+  "approach": "Static recompilation to C with NESRecomp, plus a data-driven C11 engine that takes over game routines, and a no-code studio",
+  "maintainers": [{ "name": "AthbiStudio", "link": "https://athbistudio.pages.dev/" }],
+  "links": [
+    { "label": "Website", "url": "https://athbistudio.pages.dev/" },
+    { "label": "Beta trailer", "url": "https://www.youtube.com/watch?v=d8bxDF1evLU" },
+    { "label": "Known issues", "url": "https://github.com/q8fft/Kun-Z/blob/main/KNOWN-ISSUES.md" },
+    { "label": "Sister project: original game", "url": "https://github.com/q8fft/Nekketsu-Soccer-Recomp" }
+  ],
+  "launchers": [{ "path": "recomplauncher.json", "in": "repo", "format": "RecompLauncher" }],
+  "tags": ["sports", "widescreen", "modding", "studio"],
+  "notes": "Runs natively on Windows 10+ (x64) without slowdown or flicker, with wide views, smooth motion and a studio (English, Arabic) for teams, shots, stadiums, rules, tournaments, music and stories. You need your own copy of the Japanese original; it is compiled on your computer. The sha1 is of the whole file with its usual 16-byte header; copies with another header, or none, also work. Unfinished: the studio's library of the game's own cutscenes. Active development stopped in December 2026."
+}
